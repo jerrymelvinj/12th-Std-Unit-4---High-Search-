@@ -1,0 +1,25 @@
+{
+  "name": "idhil-vetri-pera-lyric-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion Tamil lyric video: இதில் வெற்றிபெற — உவமைக் கவிஞர் சுரதா (12th Std Tamil memory poem)",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render IdhilVetriPera out/idhil-vetri-pera.mp4",
+    "still": "remotion still IdhilVetriPera out/still.png --frame=300",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "@remotion/media-utils": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}
