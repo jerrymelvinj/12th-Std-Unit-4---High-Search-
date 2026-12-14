@@ -51,7 +51,7 @@ const HookFlash: React.FC = () => {
   });
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
-      <AbsoluteFill style={{boxShadow: `inset 0 0 ${80 + beat.bass * 160}px rgba(255,120,30,${0.35 + beat.bass * 0.4})`}} />
+      <AbsoluteFill style={{boxShadow: `inset 0 0 ${110 + beat.bass * 40}px rgba(255,120,30,${0.4 + beat.bass * 0.12})`}} />
       <div
         style={{
           position: 'absolute',

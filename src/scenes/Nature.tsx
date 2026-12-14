@@ -10,7 +10,7 @@ type P = {fast?: boolean};
 const Stars: React.FC<{w: number; t: number; n: number; seed: string; maxY?: number}> = ({w, t, n, seed, maxY = 1080}) => (
   <>
     {Array.from({length: n}).map((_, i) => {
-      const tw = 0.45 + 0.55 * Math.abs(Math.sin(t * (1 + random(`${seed}tw${i}`) * 3) + i));
+      const tw = 0.55 + 0.35 * Math.sin(t * (0.6 + random(`${seed}tw${i}`) * 1.2) + i * 1.7);
       return (
         <circle
           key={i}
@@ -106,7 +106,7 @@ export const SkyScene: React.FC<P> = ({fast}) => (
               const k = (t * 0.45) % 1;
               const x = w * (0.1 + k * 0.9);
               const y = 220 + k * 260;
-              return <line x1={x} y1={y} x2={x - 140} y2={y - 70} stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={(1 - k) * 0.9} />;
+              return <line x1={x} y1={y} x2={x - 140} y2={y - 70} stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={Math.sin(k * Math.PI) * 0.7} />;
             })()}
             {/* infinity ring = vastness */}
             <circle cx={w / 2} cy={CY} r={170 + beat.bass * 18} fill="none" stroke="#9CC3FF" strokeOpacity={0.35} strokeWidth={2} strokeDasharray="4 10" />
@@ -165,7 +165,7 @@ export const CelestialScene: React.FC<P> = ({fast}) => (
           <g>
             <SkyDefs />
             <Stars w={w} t={t} n={60} seed="moon" />
-            <Moon x={w / 2} y={CY - 10 + (1 - enter) * 120 + Math.sin(t) * 8} r={110} glow={beat.mid} />
+            <Moon x={w / 2} y={CY - 10 + (1 - enter) * 20 + Math.sin(t) * 8} r={110} glow={beat.mid} />
             {/* moonlight on water */}
             {Array.from({length: 7}).map((_, i) => (
               <rect key={i} x={w / 2 - 90 + i * 8 + Math.sin(t * 2 + i) * 18} y={650 + i * 16} width={180 - i * 18} height={4} rx={2} fill="#E6EEFF" opacity={0.5 - i * 0.05} />
@@ -182,7 +182,7 @@ export const CelestialScene: React.FC<P> = ({fast}) => (
         render: ({w, t, enter, beat}) => (
           <g>
             <SkyDefs />
-            <Sun x={w / 2} y={CY + (1 - enter) * 200} r={115} t={t} glow={beat.bass} />
+            <Sun x={w / 2} y={CY + (1 - enter) * 30} r={115} t={t} glow={beat.bass} />
             {/* heat shimmer lines */}
             {Array.from({length: 5}).map((_, i) => (
               <path
@@ -443,11 +443,11 @@ export const SandDewRainScene: React.FC<P> = ({fast}) => (
         en: 'Pouring monsoon rain',
         accent: '#7FB8FF',
         bg: 'linear-gradient(180deg, #1B2333 0%, #2F3E55 55%, #44556E 100%)',
-        render: ({w, t, beat}) => {
-          const flash = beat.bass > 0.8 ? (beat.bass - 0.8) * 4 : 0;
+        render: ({w, t}) => {
+          const flash = Math.pow(Math.max(0, Math.sin(t * 0.9 - 1)), 12) * 0.8; // rare, soft lightning
           return (
             <g>
-              <rect x={0} y={0} width={w} height={1080} fill="#E6F0FF" opacity={flash * 0.35} />
+              <rect x={0} y={0} width={w} height={1080} fill="#E6F0FF" opacity={flash * 0.12} />
               <Cloud x={w * 0.25} y={250} s={1.6} fill="#3A475C" />
               <Cloud x={w * 0.7} y={280} s={1.8} fill="#2E3A4E" />
               <Cloud x={w * 0.5} y={210} s={1.3} fill="#4A5870" />

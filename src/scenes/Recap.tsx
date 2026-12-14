@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, random, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, interpolate, interpolateColors, random, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {CUES, POEM_LINES, TIMELINE, DURATION_SECONDS} from '../lyrics';
 import {activeCueIndex} from '../components/KaraokeCard';
 import {useBeat} from '../beat';
@@ -43,6 +43,13 @@ export const Recap: React.FC = () => {
     }
   }
   const drilling = t >= TIMELINE.recapDrillStart && t < TIMELINE.recapDrillEnd;
+  const FADE = 0.22; // fraction of a step spent cross-fading between rows
+  /** 0..1 highlight strength per row, so the highlight glides from line to line. */
+  const strength = (i: number) => {
+    if (i === hi) return drilling ? clamp(hiProgress / FADE) : clamp(hiProgress * 8);
+    if (drilling && i === hi - 1) return clamp(1 - hiProgress / FADE);
+    return 0;
+  };
 
   return (
     <AbsoluteFill style={{opacity: fadeOut, overflow: 'hidden'}}>
@@ -66,7 +73,7 @@ export const Recap: React.FC = () => {
           borderRadius: 40,
           background: 'linear-gradient(160deg, #FFF2CC 0%, #F6DB9A 45%, #E7BE6A 100%)',
           border: '6px solid #9A6A1C',
-          boxShadow: `0 40px 100px rgba(0,0,0,0.6), inset 0 0 0 14px rgba(255,248,225,0.45), inset 0 0 0 16px #B9862E, 0 0 ${30 + beat.bass * 50}px rgba(255,209,102,0.35)`,
+          boxShadow: `0 40px 100px rgba(0,0,0,0.6), inset 0 0 0 14px rgba(255,248,225,0.45), inset 0 0 0 16px #B9862E, 0 0 ${30 + beat.bass * 12}px rgba(255,209,102,0.3)`,
           transform: `translateY(${(1 - cardIn) * 120}px) scale(${0.92 + cardIn * 0.08})`,
           opacity: cardIn,
           padding: '36px 80px',
@@ -91,7 +98,7 @@ export const Recap: React.FC = () => {
               borderRadius: 999,
               background: `linear-gradient(90deg, ${C.gold}, #FFB347)`,
               border: `3px solid ${C.maroon}`,
-              transform: `scale(${1 + beat.bass * 0.06})`,
+              transform: `scale(${1 + beat.bass * 0.02})`,
               boxShadow: '0 8px 20px rgba(90,26,14,0.35)',
             }}
           >
@@ -104,7 +111,8 @@ export const Recap: React.FC = () => {
         {/* the 8 lines */}
         {POEM_LINES.map((l, i) => {
           const s = spring({frame: frame - 6 - i * 3, fps, config: {damping: 14}});
-          const active = i === hi;
+          const k = strength(i);
+          const active = k > 0.5;
           return (
             <div
               key={i}
@@ -116,10 +124,10 @@ export const Recap: React.FC = () => {
                 padding: '4px 22px 6px',
                 margin: '0 -22px',
                 borderRadius: 16,
-                background: active ? 'rgba(90,26,14,0.92)' : 'transparent',
-                boxShadow: active ? `0 6px 22px rgba(90,26,14,0.4)` : undefined,
+                background: `rgba(90,26,14,${0.92 * k})`,
+                boxShadow: `0 6px 22px rgba(90,26,14,${0.4 * k})`,
                 opacity: s,
-                transform: `translateX(${(1 - s) * -60}px) scale(${active ? 1.02 : 1})`,
+                transform: `translateX(${(1 - s) * -60}px) scale(${1 + 0.015 * k})`,
                 transformOrigin: 'left center',
               }}
             >
@@ -135,8 +143,8 @@ export const Recap: React.FC = () => {
                   fontFamily: SANS,
                   fontWeight: 800,
                   fontSize: 22,
-                  color: active ? C.maroonDeep : '#FFF4D6',
-                  background: active ? C.gold : '#9A6A1C',
+                  color: interpolateColors(k, [0, 1], ['#FFF4D6', C.maroonDeep]),
+                  background: interpolateColors(k, [0, 1], ['#9A6A1C', C.gold]),
                 }}
               >
                 {i + 1}
@@ -148,15 +156,15 @@ export const Recap: React.FC = () => {
                     fontWeight: 800,
                     fontSize: 41,
                     lineHeight: 1.3,
-                    color: active ? C.gold : C.maroonDeep,
+                    color: interpolateColors(k, [0, 1], [C.maroonDeep, C.gold]),
                     whiteSpace: 'nowrap',
                     display: 'inline-block',
                     position: 'relative',
                   }}
                 >
                   {l.ta}
-                  {active ? (
-                    <div style={{position: 'absolute', left: 0, bottom: 0, height: 4, width: `${hiProgress * 100}%`, background: C.gold, borderRadius: 2}} />
+                  {i === hi ? (
+                    <div style={{position: 'absolute', left: 0, bottom: 0, height: 4, width: `${hiProgress * 100}%`, background: C.gold, borderRadius: 2, opacity: k}} />
                   ) : null}
                 </div>
                 <div
@@ -166,7 +174,7 @@ export const Recap: React.FC = () => {
                     fontSize: 18,
                     lineHeight: 1.25,
                     marginTop: -2,
-                    color: active ? '#FFE9B8' : '#6B4410',
+                    color: interpolateColors(k, [0, 1], ['#6B4410', '#FFE9B8']),
                     fontStyle: 'italic',
                     whiteSpace: 'nowrap',
                   }}

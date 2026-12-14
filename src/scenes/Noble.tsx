@@ -134,7 +134,7 @@ export const FameScene: React.FC<P> = ({fast}) => (
         render: ({w, t, enter, beat}) => {
           const cx = w / 2;
           const top = CY - 70;
-          const f = 1 + Math.sin(t * 9) * 0.06 + beat.bass * 0.15;
+          const f = 1 + Math.sin(t * 5) * 0.04 + beat.bass * 0.06;
           return (
             <g>
               <defs>
@@ -284,7 +284,7 @@ export const EyeScene: React.FC<P> = ({fast}) => (
           const cx = w / 2;
           const cy = CY - 40;
           const open = ease((t - 0.3) / 0.9);
-          const pulse = 1 + beat.bass * 0.12;
+          const pulse = 1 + beat.bass * 0.05;
           return (
             <g>
               <defs>
@@ -349,7 +349,7 @@ export const PoetryScene: React.FC<P> = ({fast}) => (
               {/* flowing waves */}
               {Array.from({length: 5}).map((_, i) => {
                 const y = CY - 120 + i * 70;
-                const amp = 24 + beat.bass * 26;
+                const amp = 24 + beat.bass * 10;
                 let d = `M 0 ${y}`;
                 for (let x = 0; x <= w; x += 24) d += ` L ${x} ${y + Math.sin(x / 70 + t * 3 + i) * amp}`;
                 return <path key={i} d={d} stroke="#FF9ECF" strokeWidth={3} fill="none" opacity={0.18 + i * 0.06} />;
@@ -357,13 +357,13 @@ export const PoetryScene: React.FC<P> = ({fast}) => (
               {/* rhyming words riding the wave (எதுகை: -ண்) */}
               {words.map((wd, i) => {
                 const x = w * (i % 2 ? 0.68 : 0.3);
-                const y = CY - 110 + Math.floor(i / 2) * 120 + Math.sin(x / 70 + t * 3 + i) * (18 + beat.bass * 22);
+                const y = CY - 110 + Math.floor(i / 2) * 120 + Math.sin(x / 70 + t * 3 + i) * (18 + beat.bass * 8);
                 return (
                   <g key={i}>
                     <text x={x} y={y} textAnchor="middle" fontSize={46} fill="#FFE1F0" style={{fontFamily: TAMIL, fontWeight: 800}}>
                       {wd}
                     </text>
-                    <circle cx={x} cy={y + 34} r={8 + beat.bass * 6} fill="#FF9ECF" />
+                    <circle cx={x} cy={y + 34} r={8 + beat.bass * 3} fill="#FF9ECF" />
                   </g>
                 );
               })}

@@ -37,7 +37,7 @@ export const KaraokeCard: React.FC<{visibleFrom: number; visibleTo: number}> = (
 
   const text = cueText(cue);
   const progress = firstUpcoming ? 0 : clamp((t - cue.start) / Math.max(0.3, cue.end - cue.start - 0.15));
-  const swap = firstUpcoming ? 1 : clamp((t - cue.start) * 5); // 0.2s pop-in per new line
+  const swap = firstUpcoming ? 1 : clamp((t - cue.start) * 3.5); // gentle ~0.3s fade per new line
   const isHook = cue.section === 'hook';
   const size = fontSizeFor(text, 62, CARD_W - 120);
 
@@ -51,11 +51,10 @@ export const KaraokeCard: React.FC<{visibleFrom: number; visibleTo: number}> = (
           width: CARD_W,
           padding: '22px 60px 26px',
           borderRadius: 34,
-          background: 'rgba(10, 8, 24, 0.62)',
-          backdropFilter: 'blur(18px)',
+          background: 'linear-gradient(180deg, rgba(14, 11, 32, 0.86), rgba(8, 6, 20, 0.9))',
           border: '1.5px solid rgba(255, 209, 102, 0.35)',
           boxShadow: `0 20px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12), 0 0 ${
-            isHook ? 20 + beat.bass * 50 : 0
+            isHook ? 22 + beat.bass * 14 : 0
           }px rgba(255,140,40,0.55)`,
           opacity: show,
           transform: `translateY(${(1 - show) * 40}px)`,
@@ -108,7 +107,7 @@ export const KaraokeCard: React.FC<{visibleFrom: number; visibleTo: number}> = (
             fontSize: size,
             lineHeight: 1.45,
             whiteSpace: 'nowrap',
-            transform: `scale(${0.94 + swap * 0.06})`,
+            transform: `translateY(${(1 - swap) * 6}px)`,
             opacity: firstUpcoming ? 0.55 : 0.4 + swap * 0.6,
           }}
         >
@@ -118,7 +117,7 @@ export const KaraokeCard: React.FC<{visibleFrom: number; visibleTo: number}> = (
               position: 'absolute',
               inset: 0,
               color: C.gold,
-              textShadow: `0 0 ${14 + beat.bass * 18}px rgba(255,209,102,0.55)`,
+              textShadow: `0 0 ${14 + beat.bass * 6}px rgba(255,209,102,0.5)`,
               clipPath: `inset(-20% ${(1 - progress) * 100}% -20% 0)`,
             }}
           >

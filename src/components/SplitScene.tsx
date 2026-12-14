@@ -42,9 +42,9 @@ export const SplitScene: React.FC<{panels: Panel[]; fast?: boolean}> = ({panels,
   return (
     <AbsoluteFill style={{background: C.ink}}>
       {panels.map((p, i) => {
-        const enter = spring({frame: frame - i * 4, fps, config: {damping: 16, mass: 0.7}});
+        const enter = spring({frame: frame - i * 3, fps, config: {damping: 200}, durationInFrames: 14});
         const dir = i % 2 === 0 ? -1 : 1;
-        const labelIn = spring({frame: frame - 8 - i * 5, fps, config: {damping: 13}});
+        const labelIn = spring({frame: frame - 4 - i * 3, fps, config: {damping: 200}, durationInFrames: 12});
         return (
           <div
             key={i}
@@ -56,8 +56,7 @@ export const SplitScene: React.FC<{panels: Panel[]; fast?: boolean}> = ({panels,
               height: H,
               overflow: 'hidden',
               background: p.bg,
-              transform: `translateY(${(1 - enter) * dir * 140}px)`,
-              opacity: clamp(enter * 1.5),
+              transform: `translateY(${(1 - enter) * dir * 24}px)`,
             }}
           >
             <svg
@@ -84,7 +83,7 @@ export const SplitScene: React.FC<{panels: Panel[]; fast?: boolean}> = ({panels,
                 top: 96,
                 width: '100%',
                 textAlign: 'center',
-                transform: `translateY(${(1 - labelIn) * -30}px) scale(${0.85 + labelIn * 0.15})`,
+                transform: `translateY(${(1 - labelIn) * -10}px)`,
                 opacity: labelIn,
               }}
             >
@@ -96,7 +95,7 @@ export const SplitScene: React.FC<{panels: Panel[]; fast?: boolean}> = ({panels,
                   background: 'rgba(8,6,20,0.55)',
                   border: `2px solid ${p.accent}`,
                   boxShadow: p.noble
-                    ? `0 0 ${24 + beat.bass * 40}px ${p.accent}`
+                    ? `0 0 ${26 + beat.bass * 12}px ${p.accent}`
                     : `0 0 18px rgba(0,0,0,0.4)`,
                 }}
               >
@@ -131,8 +130,8 @@ export const SplitScene: React.FC<{panels: Panel[]; fast?: boolean}> = ({panels,
       {/* dividers with a "வேறு ≠" seal */}
       {panels.slice(1).map((_, i) => {
         const x = (i + 1) * pw;
-        const pop = spring({frame: frame - 14 - i * 5, fps, config: {damping: 10, mass: 0.6}});
-        const pulse = 1 + beat.bass * 0.12;
+        const pop = spring({frame: frame - 6 - i * 3, fps, config: {damping: 200}, durationInFrames: 12});
+        const pulse = 1 + beat.bass * 0.04;
         return (
           <React.Fragment key={`d${i}`}>
             <div
@@ -141,9 +140,10 @@ export const SplitScene: React.FC<{panels: Panel[]; fast?: boolean}> = ({panels,
                 left: x - 2,
                 top: 0,
                 width: 4,
-                height: H * pop,
+                height: H,
+                opacity: pop,
                 background: `linear-gradient(180deg, transparent, ${C.gold}, transparent)`,
-                boxShadow: `0 0 ${12 + beat.bass * 24}px ${C.gold}`,
+                boxShadow: `0 0 ${14 + beat.bass * 8}px ${C.gold}`,
               }}
             />
             <div
@@ -156,8 +156,9 @@ export const SplitScene: React.FC<{panels: Panel[]; fast?: boolean}> = ({panels,
                 borderRadius: '50%',
                 background: `radial-gradient(circle at 35% 30%, #FFE7A3, ${C.goldDeep} 70%, #8A5A10)`,
                 border: '4px solid #FFF1C4',
-                boxShadow: `0 0 ${30 + beat.bass * 50}px rgba(255,209,102,0.8)`,
-                transform: `scale(${pop * pulse}) rotate(${(1 - pop) * -120}deg)`,
+                boxShadow: `0 0 ${30 + beat.bass * 16}px rgba(255,209,102,0.7)`,
+                opacity: pop,
+                transform: `scale(${(0.85 + pop * 0.15) * pulse})`,
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
